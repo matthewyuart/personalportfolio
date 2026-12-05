@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ProjectModal from "@/components/ProjectModal";
 import ProjectArticle from "@/components/ProjectArticle";
+import StanfordArticle from "@/components/StanfordArticle";
 import { projects, playProjects } from "@/content/content";
 
 const all = () => [...projects, ...playProjects];
@@ -32,7 +33,7 @@ export default async function ProjectPage({
 
   return (
     <ProjectModal>
-      <ProjectArticle p={p} />
+      {slug === "stanford-simulator" ? <StanfordArticle p={p} /> : <ProjectArticle p={p} />}
     </ProjectModal>
   );
 }

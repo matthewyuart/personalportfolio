@@ -80,6 +80,62 @@ const imgs = (slug: string, n: number) =>
 
 export const projects: Project[] = [
   {
+    slug: "stanford-simulator",
+    title: "Stanford Simulator",
+    year: "2026",
+    tag: "creative direction",
+    stack: "Claude Code (multi-agent) · Three.js · USGS LiDAR · OpenStreetMap · Cloudflare",
+    cover: pic("/work/projects/stanford-simulator/01-hero-hoover-tower-wide.jpg"),
+    body: [
+      "Stanford Simulator is all of Stanford at 1:1, walkable in a browser. Built as a CS 193T (Thinking with AI) project.",
+      "Creative direction, art direction, product and community: I directed a team of up to nine Claude Code agents, judged every result against photos, and decided what shipped. 170 commits, 141 co-written with Claude, about 24k lines of JavaScript.",
+    ],
+    study: [
+      {
+        heading: "What happened",
+        body: [
+          "The launch post on Nov 29 reached 2 million views. That week the site served 566k visits and 8.1 million requests on a free Cloudflare plan, with 29 server errors in total. Within days, students from UBC to Imperial were sending in simulators of their own campuses; the globe now links 55 of them.",
+        ],
+      },
+      {
+        heading: "The problem",
+        body: [
+          "Stanford is easy to photograph and hard to share. A map shows where things are, but it won't let someone far away walk from the Oval to Memorial Church at dusk.",
+        ],
+      },
+      {
+        heading: "The approach",
+        body: [
+          "Real first, then stylised. Terrain comes from USGS LiDAR and every one of 1,124 building footprints from OpenStreetMap; then each landmark is redrawn as clean low-poly shapes in flat colour, lit by a two-tone sun. The look is painterly, readable, warm.",
+        ],
+      },
+      {
+        heading: "How I worked with AI",
+        body: [
+          "Claude Code wrote the code. I ran it like a small studio: up to nine agents worked overnight, each owning its own files (sky, trees, landmarks, the student, multiplayer), and a main session merged their work. My job was art direction. I walked the map, flagged what looked wrong by exact position, tuned trees, grass, fountains and sky by eye in purpose-built labs, and approved every change against real photos.",
+        ],
+      },
+      {
+        heading: "What I'd tell another designer",
+        body: [
+          "The bottleneck moved from making to judging. The skill that mattered most was seeing what was off and saying it precisely enough for an agent to fix, and writing taste down (a style guide with every colour and number) so nine agents painted one world.",
+        ],
+      },
+      {
+        heading: "Reflection",
+        body: [
+          "Shipping to two million people changed the problem. The open chat drew hate posts within 11 days, so it went behind sign-in; phones needed 700 MB less memory. The most useful thing I released was the method itself: a starter kit and agent skills that other students used to build theirs.",
+        ],
+      },
+    ],
+    images: [pic("/work/projects/stanford-simulator/01-hero-hoover-tower-wide.jpg")],
+    links: [
+      { label: "Play it", href: "https://stanfordsimulator.com" },
+      { label: "Campus globe", href: "https://stanfordsimulator.com/world" },
+      { label: "Starter toolkit", href: "https://stanfordsimulator.com/toolkit" },
+    ],
+  },
+  {
     slug: "treehacks",
     title: "Treehacks Designs",
     year: "2025",
@@ -443,6 +499,126 @@ export const projects: Project[] = [
   },
 ];
 
+// ---------- stanford simulator: figures for its ten-block article ----------
+// Layout follows the handoff doc: impact first, then process. The copy
+// (headline, dek, captions, alt text) is Matthew's, pasted from the handoff.
+export type Fig = Pic & { alt: string };
+const ss = (file: string, alt: string): Fig => ({
+  ...pic(`/work/projects/stanford-simulator/${file}`),
+  alt,
+});
+
+export const stanfordSim = {
+  headline: "All of Stanford, 1:1, in your browser.",
+  dek: "I directed a team of AI agents to build a walkable Stanford in three weeks. A single post about it drew 2 million views, and students at 50 other universities built their own.",
+  hero: {
+    video: "/work/projects/stanford-simulator/hero-loop.mp4",
+    poster: ss(
+      "01-hero-hoover-tower-wide.jpg",
+      "Stylised aerial view of Hoover Tower above red-tile roofs, oak trees and the bay under a blue sky."
+    ),
+    play: { label: "Play it", href: "https://stanfordsimulator.com" },
+  },
+  stats: [
+    { n: "2M", k: "views of the launch post" },
+    { n: "566k", k: "visits in one week" },
+    { n: "55", k: "student simulators" },
+    { n: "50", k: "universities" },
+  ],
+  viral: {
+    post: ss(
+      "11b-launch-post.png",
+      "The Nov 29 post, “entire campus running in your browser”, at 2.3M views."
+    ),
+    postHref: "https://x.com/matthewyuart/status/2127181770022150152",
+    chart: ss(
+      "11c-cloudflare-week.webp",
+      "Cloudflare dashboard for the week: requests and data transfer spiking on Nov 29 and 30."
+    ),
+    caption: "One post, 2 million views; 566k visits in a week on a free plan.",
+    line: "29 errors in 8.1M requests.",
+  },
+  globe: {
+    img: ss(
+      "10-campus-globe-north-america.jpg",
+      "Map of North America with coloured dots for each campus simulator."
+    ),
+    caption: "55 student-made simulators at 50 universities, on one globe.",
+  },
+  problem: {
+    img: ss(
+      "02-main-quad-golden-hour.jpg",
+      "Stylised view of the Main Quad and Memorial Church at golden hour."
+    ),
+  },
+  timeOfDay: {
+    imgs: [
+      ss("03a-time-of-day-noon.jpg", "The Main Quad and Memorial Church at noon."),
+      ss("03b-time-of-day-golden.jpg", "The Main Quad and Memorial Church at golden hour."),
+      ss("03c-time-of-day-dusk.jpg", "The Main Quad and Memorial Church at dusk."),
+      ss("03d-time-of-day-night.jpg", "The Main Quad and Memorial Church at night."),
+    ],
+    caption: "The same view at noon, golden hour, dusk and night, from one lighting table.",
+  },
+  // world palette from the style guide (docs/STYLE-HANDOFF.md in the game repo)
+  palette: [
+    { hex: "#cdb085", name: "Quad sandstone" },
+    { hex: "#d8bf96", name: "Sandstone trim" },
+    { hex: "#6f6150", name: "Arcade shadow" },
+    { hex: "#b4573a", name: "Red clay tile" },
+    { hex: "#8c1515", name: "Cardinal red" },
+    { hex: "#ddcba5", name: "Hoover stucco" },
+    { hex: "#b8603f", name: "Hoover dome" },
+    { hex: "#267ab6", name: "Noon sky" },
+    { hex: "#94d6e4", name: "Noon horizon" },
+    { hex: "#c89951", name: "Golden hour" },
+    { hex: "#6b6c77", name: "Golden shade" },
+    { hex: "#060c2a", name: "Night sky" },
+  ],
+  typeNote:
+    "Interface type is Inter Light, one face only; hierarchy by size and opacity, never weight. One text colour over glass panels of the world itself, blurred and darkened.",
+  sliders: [
+    {
+      before: ss("06a-oval-week-one.jpg", "The Oval rendered early, with saturated green cartoon grass."),
+      after: ss("06b-oval-week-five.jpg", "The Oval five weeks in, with the real lawn, flower beds and Quad behind."),
+      caption: "Week one to week five: from bright cartoon to the real Oval.",
+    },
+    {
+      before: ss("09a-spot-fix-shriram-before.jpg", "A courtyard rendered as flat grass."),
+      after: ss("09b-spot-fix-shriram-after.jpg", "The same courtyard as a sunken plaza with steps, planters and trees."),
+      caption: "I flagged it; an agent rebuilt it from photos.",
+    },
+  ],
+  workflow: {
+    img: ss(
+      "13a-workflow-diagram.png",
+      "Flow diagram of five stages from my notes to an automated deploy check."
+    ),
+    caption: "Me, a main session, up to nine agents, a test gate.",
+  },
+  labs: {
+    imgs: [
+      ss("07a-tree-lab.jpg", "A tree beside a panel of sliders."),
+      ss("07b-grass-lab.jpg", "A grass patch beside a panel of sliders."),
+      ss("07c-fountain-lab.jpg", "A fountain beside a panel of sliders."),
+    ],
+    caption: "Labs for trees, grass and fountains, tuned by eye.",
+  },
+  poses: ss("08-pose-sheet-flips.jpg", "Flip poses for the player character, made from my PS4 references."),
+  tour: [
+    ss("04a-flyover-main-quad.jpg", "Flyover view of the Main Quad."),
+    ss("04b-flyover-stadium.jpg", "Flyover view of Stanford Stadium."),
+    ss("04c-flyover-oval.jpg", "Flyover view of the Oval."),
+    ss("04d-flyover-dish.jpg", "Flyover view of the Dish."),
+    ss("04e-flyover-tresidder.jpg", "Flyover view of Tresidder."),
+    ss("04f-flyover-hoover.jpg", "Flyover view of Hoover Tower."),
+  ],
+  credits: [
+    "Terrain from USGS 3DEP LiDAR; buildings and paths © OpenStreetMap contributors (ODbL) and the Stanford Open Campus Map.",
+    "Not affiliated with Stanford University.",
+  ],
+};
+
 // ---------- play: the non-design work (film, art, hardware, research) ----------
 // detail pages stay at /work/[slug]; they list under /play and link back there
 export const playProjects: Project[] = [
@@ -633,16 +809,18 @@ const rowOf = (slug: string, aspect?: number): Row => {
   };
 };
 
-// order matches Matthew's reference layout: two staggered columns,
-// consistent width, height varies per tile. First four fill the left
-// column, the rest the right. `aspect` overrides a tile's crop.
+// this list is the READING order: the grid alternates entries across its
+// two columns (odd positions left, even positions right), so it reads
+// like a comic — 1 2 / 3 4 / 5 6 — not straight down a column.
+// `aspect` overrides a tile's crop.
 export const homeRows: Row[] = [
-  rowOf("gesturewatcher", 2.0),
-  rowOf("ratestartups", 2.0),
-  rowOf("treehacks", 2.0),
-  rowOf("canopycoffee"),
+  rowOf("stanford-simulator", 2.0),
   rowOf("cosign"),
-  rowOf("stanfordshirt"),
+  rowOf("ratestartups", 2.0),
+  rowOf("gesturewatcher", 2.0),
   rowOf("rem"),
+  rowOf("treehacks", 2.0),
+  rowOf("stanfordshirt"),
   { ...oscillonRow, aspect: 1.6 }, // launches the app
+  rowOf("canopycoffee"), // the architecture project stays at the bottom
 ];

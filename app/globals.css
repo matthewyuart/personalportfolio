@@ -1981,3 +1981,330 @@ main.dark .inspo {
 .page.home .foot {
   margin-top: clamp(40px, 8vh, 90px);
 }
+
+/* ---------- stanford simulator article (ten-block handoff layout) ---------- */
+
+/* hero: the flyover loop with the headline and dek set over the sky */
+.ss-hero {
+  position: relative;
+  margin: clamp(28px, 5vh, 56px) 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ph);
+}
+
+.ss-hero video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.ss-hero-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 10px;
+  padding: clamp(18px, 4vw, 32px);
+  background: linear-gradient(to top, rgba(6, 8, 20, 0.55) 0%, rgba(6, 8, 20, 0.18) 45%, transparent 70%);
+  color: #f6eef2;
+}
+
+.ss-headline {
+  font-weight: 300;
+  font-size: clamp(20px, 3.4vw, 30px);
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+}
+
+.ss-dek {
+  max-width: 52ch;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(246, 238, 242, 0.84);
+}
+
+.ss-play {
+  margin-top: 4px;
+  font-size: 12px;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: #f6eef2;
+  border: 1px solid rgba(246, 238, 242, 0.45);
+  border-radius: 999px;
+  padding: 8px 18px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.ss-play:hover {
+  border-color: #f6eef2;
+  background: rgba(246, 238, 242, 0.12);
+}
+
+/* on small screens the overlay would outgrow the 16:9 frame, so the
+   headline and dek stack under the loop in the page's own ink */
+@media (max-width: 640px) {
+  .ss-hero {
+    background: none;
+  }
+
+  .ss-hero video {
+    border-radius: 16px;
+    background: var(--ph);
+  }
+
+  .ss-hero-text {
+    position: static;
+    padding: 16px 2px 0;
+    background: none;
+    color: var(--ink);
+  }
+
+  .ss-dek {
+    color: var(--ink-soft);
+  }
+
+  .ss-play {
+    color: var(--ink);
+    border-color: rgba(29, 29, 31, 0.35);
+  }
+
+  .ss-play:hover {
+    border-color: var(--ink);
+    background: rgba(29, 29, 31, 0.06);
+  }
+}
+
+/* impact strip: four numbers before any process */
+.ss-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s-4);
+  margin: clamp(28px, 5vh, 56px) 0;
+}
+
+.ss-stats .n {
+  font-weight: 300;
+  font-size: clamp(26px, 4.6vw, 44px);
+  letter-spacing: var(--track-display);
+  line-height: 1.1;
+}
+
+.ss-stats .k {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  .ss-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-5) var(--s-4);
+  }
+}
+
+/* figures: same frame treatment as .proj-fig, plus grids and captions */
+.ss-fig {
+  margin: clamp(28px, 5vh, 56px) 0;
+}
+
+.ss-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  background: var(--ph);
+}
+
+.ss-fig--small {
+  max-width: min(440px, 100%);
+  margin-inline: auto;
+}
+
+.ss-cap {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+/* stacked receipts: the real post over the real dashboard */
+.ss-stack {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.ss-stack a {
+  display: block;
+}
+
+.ss-grid {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.ss-grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.ss-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.ss-grid img,
+.ss-stack img {
+  border-radius: 12px;
+}
+
+/* fixed-frame cells (uniform crops; posters letterbox on the placeholder) */
+.ss-crop {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ph);
+}
+
+.ss-crop img {
+  border-radius: 0;
+}
+
+@media (max-width: 640px) {
+  .ss-grid--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* the world palette, set as swatches */
+.ss-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--s-4) var(--s-3);
+  margin: clamp(28px, 5vh, 56px) 0 var(--s-5);
+}
+
+.ss-swatch {
+  display: grid;
+  gap: 4px;
+}
+
+.ss-swatch .chip {
+  display: block;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+}
+
+.ss-swatch .name {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.ss-swatch .hex {
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.ss-typenote {
+  max-width: 62ch;
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  margin-bottom: clamp(28px, 5vh, 56px);
+}
+
+/* before/after slider */
+.cmp {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ph);
+}
+
+.cmp-top {
+  position: absolute;
+  inset: 0;
+}
+
+.cmp-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: rgba(246, 238, 242, 0.9);
+  pointer-events: none;
+}
+
+.cmp-handle span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(246, 238, 242, 0.92);
+  box-shadow: 0 1px 6px rgba(6, 8, 20, 0.25);
+}
+
+.cmp-handle span::before,
+.cmp-handle span::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+  transform: translateY(-50%);
+}
+
+.cmp-handle span::before {
+  left: 4px;
+  border-right-color: rgba(6, 8, 20, 0.6);
+}
+
+.cmp-handle span::after {
+  right: 4px;
+  border-left-color: rgba(6, 8, 20, 0.6);
+}
+
+.cmp input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* keyboard users still see where the handle is */
+.cmp:has(input:focus-visible) .cmp-handle {
+  background: #f6eef2;
+  box-shadow: 0 0 0 2px rgba(38, 122, 182, 0.7);
+}
+
+/* small print: data credits and the non-affiliation note */
+.ss-credits {
+  margin-top: clamp(40px, 7vh, 80px);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  gap: 0.5em;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}

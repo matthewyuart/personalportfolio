@@ -71,12 +71,14 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
           <HeroDown />
         </section>
 
-        {/* ---------- projects: two staggered columns + one wide card ---------- */}
+        {/* ---------- projects: two staggered columns; homeRows is the
+             reading order, dealt alternately so it reads across like a
+             comic (1 2 / 3 4 / 5 6), not down a column ---------- */}
         <section id="projects">
           <h2 className="section-label">{site.labels.projects}</h2>
           <div className="work-grid">
-            <div className="wg-col">{homeRows.slice(0, 4).map(workCard)}</div>
-            <div className="wg-col">{homeRows.slice(4).map(workCard)}</div>
+            <div className="wg-col">{homeRows.filter((_, i) => i % 2 === 0).map(workCard)}</div>
+            <div className="wg-col">{homeRows.filter((_, i) => i % 2 === 1).map(workCard)}</div>
           </div>
         </section>
 
